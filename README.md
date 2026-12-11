@@ -6,11 +6,46 @@ Spring Boot와 React로 할 일 관리를 만들고, 로그인과 테스트부�
 
 로컬에서 시연 계정과 할 일 데이터를 넣어 실행한 화면입니다.
 
+### 로그인 화면
+
+일반 로그인 입력란과 Google·Naver·Kakao 로그인 버튼을 한 화면에 배치했습니다.
+
+![일반 로그인과 소셜 로그인 선택 화면](docs/screenshots/login.png)
+
 ### 내 할 일 확인
 
 인증된 사용자의 할 일을 불러와 목록으로 보여줍니다. 각 항목을 클릭하면 해당 내용을 편집할 수 있는 상태로 바뀝니다.
 
 ![인증된 사용자의 할 일 세 개를 불러온 화면](docs/screenshots/notes.png)
+
+### 항목 선택과 사용자 정보
+
+항목을 클릭하면 해당 메모가 편집 상태로 바뀝니다. 프로필 화면에서는 사용자 이름과 로그인한 플랫폼을 확인합니다.
+
+![선택한 할 일을 편집하는 상태](docs/screenshots/note-edit.png)
+
+<details>
+<summary>사용자 정보 화면 보기</summary>
+
+![사용자 이름과 로그인 플랫폼을 표시한 프로필](docs/screenshots/profile.png)
+
+</details>
+
+### 할 일 API
+
+할 일은 사용자 이메일과 로그인 제공자를 기준으로 구분합니다. 로컬 시연 계정으로 아래 API를 호출해 생성, 내용 수정, 조회 결과 반영, 삭제까지 확인했습니다.
+
+| 기능 | API | 전달하는 내용 |
+| --- | --- | --- |
+| 목록 조회 | `GET /api/todos/user` | 쿼리: `email`, `provider` |
+| 추가 | `POST /api/todos/create` | JSON: `email`, `provider`, `content` |
+| 수정 | `POST /api/todos/update` | 쿼리: `email`, `provider` / JSON: `id`, `content` |
+| 삭제 | `POST /api/todos/delete` | JSON: `id`, `email`, `provider` |
+| 로그인 사용자 조회 | `GET /api/auth/me` | JWT 인증 토큰 |
+
+### 화면 밖에서 구현한 부분
+
+JWT와 OAuth 로그인 처리, JUnit·Mockito 테스트, GitHub Actions를 통한 CI/CD를 구성했습니다. AWS EC2에서 Spring Boot와 MySQL, nginx를 Docker Compose로 실행하고 역방향 프록시를 연결했습니다. 작업 과정은 아래 개발 기록에 남겼습니다.
 
 ## 개발 기록
 
